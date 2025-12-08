@@ -24,6 +24,8 @@ def reset():
     if timer is not None:
         window.after_cancel(timer)
 
+    timer = None
+
     canvas.itemconfig(timer_text, text="25:00")
     title_label.config(text="Timer")
 
@@ -32,7 +34,7 @@ def reset():
     reps = 1
 
 def start_timer():
-    global reps, WORK_SEC, SHORT_BREAK_SEC, LONG_BREAK_SEC, TICK
+    global reps, WORK_SEC, SHORT_BREAK_SEC, LONG_BREAK_SEC, TICK, timer
 
     if timer is not None:
         return
